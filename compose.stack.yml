@@ -33,7 +33,7 @@
 #
 # Optional overrides via shell env or a `.env` / `--env-file`:
 #   BASE_DOMAIN            see above. A hostname, not an IP (Authelia cookies).
-#   TMTOOLS_IMAGE          app image (default ghcr.io/aroboticsteam/tmtools:backend)
+#   TMTOOLS_IMAGE          app image (default ghcr.io/vmd1-robotics/tmtools:backend)
 #   ADMIN_LOCAL_PASSWORD   fixed admin password instead of a generated one
 #                          (only read on the very first start). Same password
 #                          for /admin_login, the LLDAP/Authelia user `admin`.
@@ -53,9 +53,9 @@
 #                          that takes over within ~30 s if the leader dies)
 #   APP_WORKERS            `app-worker` containers (default 2; `--profile scale`): they serve requests and
 #                          never lead. FRONTEND_IMAGE = the static nginx image for the 2 `frontend`
-#                          containers, which always run: Traefik serves /assets/ from them (default ghcr.io/aroboticsteam/tmtools:frontend;
+#                          containers, which always run: Traefik serves /assets/ from them (default ghcr.io/vmd1-robotics/tmtools:frontend;
 #                          deploy it from the same build as TMTOOLS_IMAGE). HAPROXY_IMAGE = haproxy:3.0-alpine.
-#   LIGHTING_IMAGE         default ghcr.io/aroboticsteam/lightpoint:latest
+#   LIGHTING_IMAGE         default ghcr.io/vmd1-robotics/lightpoint:latest
 #   LIGHTING_CONFIG_DIR    host dir with fixtures.json for `--profile lighting`,
 #                          writable by uid 1000 (default ./lighting-config).
 #   HOST_GATEWAY_IP        docker0 address (default 172.17.0.1): the lighting UI

@@ -4,9 +4,9 @@
 # Every service that runs the backend image checks the image's files first (/opt/tmtools-integrity/integrity.sh verify,
 # from the app repo's tools/image-integrity/) and refuses to start if one was modified. TMTOOLS_INTEGRITY=warn in the
 # environment logs a failure and starts anyway. Needs images built with that check, so an old image fails to start.
-x-app-image: &app-image ${TMTOOLS_IMAGE:-ghcr.io/aroboticsteam/tmtools:backend}
+x-app-image: &app-image ${TMTOOLS_IMAGE:-ghcr.io/vmd1-robotics/tmtools:backend}
 
-x-frontend-image: &frontend-image ${FRONTEND_IMAGE:-ghcr.io/aroboticsteam/tmtools:frontend}
+x-frontend-image: &frontend-image ${FRONTEND_IMAGE:-ghcr.io/vmd1-robotics/tmtools:frontend}
 
 x-app-env: &app-env
   POSTGRES_DSN: postgresql+asyncpg://tmtools:tmtools@postgres:5432/tmtools

@@ -48,7 +48,7 @@ services:
     cap_add: [NET_ADMIN]
     restart: unless-stopped
 
-  # Public robotics sites (aroboticsteam/robotics-home and robotics-stats):
+  # Public robotics sites (vmd1-robotics/robotics-home and robotics-stats):
   # https://BASE (landing page) and https://stats.BASE (VEX IQ / V5 leaderboards,
   # which proxies the RobotEvents API with VEX_API_KEY). Images come from the
   # local registry because the school network blocks ghcr.io. Behind Traefik only
@@ -95,12 +95,12 @@ services:
       - ${SITES_MEDIA_DIR:-./sites-media}:/media:ro
     restart: unless-stopped
 
-  # Lighting tracker (aroboticsteam/lightpoint). Host networking so the
+  # Lighting tracker (vmd1-robotics/lightpoint). Host networking so the
   # console's ArtPoll broadcast reaches it; the web UI binds to docker0 only and
   # is published solely through Traefik + oauth2-proxy (service lighting-auth) at https://lighting.BASE.
   lighting:
     profiles: [lighting]
-    image: ${LIGHTING_IMAGE:-ghcr.io/aroboticsteam/lightpoint:latest}
+    image: ${LIGHTING_IMAGE:-ghcr.io/vmd1-robotics/lightpoint:latest}
     network_mode: host
     environment:
       WEB_HOST: ${HOST_GATEWAY_IP:-172.17.0.1}
